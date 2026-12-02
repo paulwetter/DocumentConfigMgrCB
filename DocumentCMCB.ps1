@@ -8152,6 +8152,16 @@ if ($ListAllInformation -or $ListAppDetails){
                             $DTListData += "MSI exists."
                             Write-HtmlList -Description "Product Code: $ProductCode" -InputObject $DTListData -Level 6 -File $FilePath
                         }
+                    } ElseIf ([string]::IsNullOrEmpty($DT.Installer.CustomData.EnhancedDetectionMethod.OuterXml)) {
+                        #No enhanced detection method in the XML (App-V, Windows app package, macOS, etc. use the technology's own detection).
+                        $DTSection = "Detection Method"
+                        Write-HTMLHeading -Text $DTSection -Level 6 -ExcludeTOC -File $FilePath
+                        If ([string]::IsNullOrEmpty($DT.Installer.DetectAction.Provider)) {
+                            $DTListData += "No detection method defined."
+                        } else {
+                            $DTListData += "Detection handled by the deployment type technology (provider: $($DT.Installer.DetectAction.Provider))."
+                        }
+                        Write-HtmlList -InputObject $DTListData -Level 6 -File $FilePath
                     } Else {
                         #Process Enhanced detection method.
                         $DTSection = "Enhanced Detection Method"
