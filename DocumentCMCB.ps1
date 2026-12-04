@@ -1254,7 +1254,7 @@ Function Convert-HTMLTags {
     - 2021/02/02 by Chad@ChadsTech.net / Chad.Simmons@CatapultSystems.com - Moved to function
     - 2018/03/07 by Paul Wetter - Created
     #>
-    param ([Parameter(Mandatory = $true)][Alias('InputString')][string[]]$S)
+    param ([Parameter(Mandatory = $true)][AllowEmptyString()][Alias('InputString')][string[]]$S)
     $S = $S -replace '--CRLF--','<BR />'
     $S = $S -replace '--TAB--','&nbsp;&nbsp;'
     $S = $S -replace '--B--','<B>'
